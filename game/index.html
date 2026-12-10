@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls: The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0b1020; color: #e8ecf8; font-family: ui-monospace, Menlo, Consolas, monospace;
+         padding: 18px 22px; }
+  h1 { font-size: 34px; letter-spacing: 1px; color: #ffd75e; }
+  #seedline { font-size: 17px; color: #9fd8ff; margin: 4px 0 12px; }
+  main { display: flex; gap: 18px; align-items: flex-start; }
+  #map { font-size: 19px; line-height: 1.1; letter-spacing: 2px; background-color: #111830;
+         background-image: linear-gradient(90deg, transparent 33.2%, #2c4470 33.2%, #2c4470 33.5%, transparent 33.5%, transparent 66.5%, #2c4470 66.5%, #2c4470 66.8%, transparent 66.8%),
+                           linear-gradient(0deg, transparent 33.2%, #2c4470 33.2%, #2c4470 33.5%, transparent 33.5%, transparent 66.5%, #2c4470 66.5%, #2c4470 66.8%, transparent 66.8%);
+         border: 3px solid #3d5a99; padding: 10px 12px; white-space: pre; }
+  #panel { flex: 1; font-size: 16px; line-height: 1.38; min-width: 330px; }
+  #panel > div { margin-bottom: 10px; }
+  .quest { background: #2a1e05; border-left: 6px solid #ffd75e; padding: 8px 10px; font-size: 19px; }
+  .clue { background: #0d2b1d; border-left: 6px solid #4ade80; padding: 8px 10px; }
+  .hp { color: #ff6b6b; } .stam { color: #ffd75e; }
+  .have { color: #4ade80; } .lack { color: #8a93ad; }
+  .fight { background: #330f16; border: 3px solid #ff6b6b; padding: 10px 12px; }
+  .fight-title { font-size: 20px; color: #ffb3b3; }
+  .intent { color: #ffd75e; font-size: 18px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .opts span { background: #571c28; padding: 7px 9px; font-size: 16px; }
+  .banner { background: #123; border: 3px solid #9fd8ff; padding: 10px; font-size: 18px; }
+  .banner.win { border-color: #4ade80; color: #bbf7d0; }
+  .banner.dead { border-color: #ff6b6b; color: #fecaca; }
+  .log { color: #c7d2fe; } .legend { color: #8a93ad; font-size: 14px; }
+  footer { margin-top: 14px; font-size: 15px; color: #aab4cc; }
+  .you { color: #ffffff; background: #b45309; font-weight: bold; }
+  .goal { color: #ffd75e; font-weight: bold; } .mtn { color: #5b6b8c; }
+  .ice { color: #a5f3fc; } .dark { color: #c084fc; } .chasm { color: #fb923c; }
+  .curse { color: #f472b6; } .tree { color: #4ade80; } .path { color: #fde68a; font-weight: bold; }
+  .foe { color: #ff6b6b; font-weight: bold; } .boss { color: #fff; background: #991b1b; font-weight: bold; }
+  .gear { color: #facc15; font-weight: bold; } .gnd { color: #7787a8; }
+</style>
+</head>
+<body>
+<h1>WHEN THE MOUNTAIN CALLS</h1>
+<div id="seedline"></div>
+<main>
+  <pre id="map"></pre>
+  <section id="panel"></section>
+</main>
+<footer>Move: arrows / WASD (bump a foe to fight) &nbsp; Fight: 1 strike, 2 brace, 3 use gear, 4 retreat &nbsp; R: new seed<br>
+ASCII art and code: original, no external assets</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
